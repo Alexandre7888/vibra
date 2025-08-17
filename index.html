@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Vibra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #3f37c9;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #f8961e;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --white: #ffffff;
+      --bg-color: #f5f7fa;
+      --card-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .auth-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      padding: 40px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .auth-card:hover {
+      box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      margin-bottom: 30px;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    .auth-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .auth-subtitle {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 30px;
+    }
+
+    .auth-form .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .auth-form .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .auth-form .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+      border: 1px solid #e1e5ee;
+      border-radius: 8px;
+      transition: all 0.3s;
+      background-color: var(--light);
+    }
+
+    .auth-form .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+      vertical-align: middle;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-google {
+      background-color: var(--white);
+      color: var(--dark);
+      border: 1px solid #e1e5ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-google:hover {
+      background-color: #f8f9fa;
+      border-color: #d1d7e0;
+    }
+
+    .btn-google img {
+      width: 18px;
+      margin-right: 10px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e1e5ee;
+    }
+
+    .divider::before {
+      margin-right: 10px;
+    }
+
+    .divider::after {
+      margin-left: 10px;
+    }
+
+    .auth-footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .auth-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .alert-danger {
+      background-color: rgba(247, 37, 133, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(247, 37, 133, 0.2);
+    }
+
+    .alert-success {
+      background-color: rgba(76, 201, 240, 0.1);
+      color: #0a9396;
+      border: 1px solid rgba(76, 201, 240, 0.2);
+    }
+
+    .alert-warning {
+      background-color: rgba(248, 150, 30, 0.1);
+      color: var(--warning);
+      border: 1px solid rgba(248, 150, 30, 0.2);
+    }
+
+    .alert i {
+      margin-right: 10px;
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .verification-info {
+      background-color: rgba(76, 201, 240, 0.1);
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .verification-info p {
+      margin-bottom: 10px;
+    }
+
+    .verification-info ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .verification-info li {
+      margin-bottom: 5px;
+    }
+
+    .resend-link {
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .resend-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="logo">
+        <img src="https://via.placeholder.com/150x50?text=Vibra" alt="Vibra Logo">
+      </div>
+      
+      <h1 class="auth-title">Bem-vindo de volta</h1>
+      <p class="auth-subtitle">Entre na sua conta para continuar</p>
+      
+      <!-- Mensagens de status -->
+      <div id="error-message" class="alert alert-danger hidden">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="error-text"></span>
+      </div>
+      
+      <div id="success-message" class="alert alert-success hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="success-text"></span>
+      </div>
+      
+      <div id="verification-alert" class="alert alert-warning hidden">
+        <i class="fas fa-envelope"></i>
+        <span>Verifique seu e-mail para completar o cadastro. Verifique sua caixa de spam se não encontrar.</span>
+      </div>
+      
+      <!-- Login com Google -->
+      <button id="google-login" class="btn btn-google">
+        <img src="https://i.ibb.co/4nqSsCsB/download.png" alt="Google">
+        Entrar com Google
+      </button>
+      
+      <div class="divider">ou</div>
+      
+      <!-- Formulário de Login -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="email" class="form-label">E-mail</label>
+          <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password" class="form-label">Senha</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+      
+      <!-- Formulário de Cadastro (inicialmente oculto) -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="reg-username" class="form-label">Nome de usuário</label>
+          <input type="text" id="reg-username" class="form-control" placeholder="Seu nome" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-email" class="form-label">E-mail</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="seu@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-password" class="form-label">Senha</label>
+          <input type="password" id="reg-password" class="form-control" placeholder="••••••••" required minlength="6">
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-confirm-password" class="form-label">Confirmar Senha</label>
+          <input type="password" id="reg-confirm-password" class="form-control" placeholder="••••••••" required minlength="6">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Criar conta</button>
+        
+        <div class="verification-info hidden" id="verification-info">
+          <p><strong>Verifique seu e-mail para ativar sua conta:</strong></p>
+          <ul>
+            <li>Enviamos um e-mail com link de verificação</li>
+            <li>Verifique sua caixa de spam se não encontrar</li>
+            <li>O e-mail pode demorar alguns minutos para chegar</li>
+          </ul>
+          <p>Não recebeu? <span class="resend-link" id="resend-verification">Reenviar e-mail</span></p>
+        </div>
+      </form>
+      
+      <div class="auth-footer">
+        <span id="toggle-form-text">Não tem uma conta? </span>
+        <a href="#" id="toggle-form-link">Cadastre-se</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+  
+  <script>
+    // Configuração do Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDeWo9VksQu_AoNMYR_hMyJfFdPTZIZ5Ts",
+      authDomain: "vibra-8f42b.firebaseapp.com",
+      projectId: "vibra-8f42b",
+      storageBucket: "vibra-8f42b.firebasestorage.app",
+      messagingSenderId: "730831680304",
+      appId: "1:730831680304:web:9286bfebd3428f6985cef5",
+      measurementId: "G-9W8N5MRW3P"
+    };
+
+    // Inicializa o Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const database = firebase.database();
+    
+    // Elementos da interface
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const toggleFormLink = document.getElementById('toggle-form-link');
+    const toggleFormText = document.getElementById('toggle-form-text');
+    const googleLoginBtn = document.getElementById('google-login');
+    const errorMessage = document.getElementById('error-message');
+    const errorText = document.getElementById('error-text');
+    const successMessage = document.getElementById('success-message');
+    const successText = document.getElementById('success-text');
+    const verificationAlert = document.getElementById('verification-alert');
+    const verificationInfo = document.getElementById('verification-info');
+    const resendVerification = document.getElementById('resend-verification');
+    
+    // Alternar entre login e cadastro
+    let isLoginForm = true;
+    
+    toggleFormLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      isLoginForm = !isLoginForm;
+      
+      if (isLoginForm) {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        toggleFormText.textContent = 'Não tem uma conta? ';
+        toggleFormLink.textContent = 'Cadastre-se';
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        toggleFormText.textContent = 'Já tem uma conta? ';
+        toggleFormLink.textContent = 'Entrar';
+      }
+      
+      // Limpar mensagens
+      hideMessages();
+    });
+    
+    // Mostrar mensagem de erro
+    function showError(message) {
+      errorText.textContent = message;
+      errorMessage.classList.remove('hidden');
+      successMessage.classList.add('hidden');
+      verificationAlert.classList.add('hidden');
+    }
+    
+    // Mostrar mensagem de sucesso
+    function showSuccess(message) {
+      successText.textContent = message;
+      successMessage.classList.remove('hidden');
+      errorMessage.classList.add('hidden');
+    }
+    
+    // Esconder todas as mensagens
+    function hideMessages() {
+      errorMessage.classList.add('hidden');
+      successMessage.classList.add('hidden');
+      verificationAlert.classList.add('hidden');
+    }
+    
+    // Login com e-mail e senha
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      auth.signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          
+          if (!user.emailVerified) {
+            showError('Por favor, verifique seu e-mail antes de entrar.');
+            verificationAlert.classList.remove('hidden');
+            auth.signOut();
+          } else {
+            showSuccess('Login realizado com sucesso!');
+            // Redirecionar para a página principal após 1 segundo
+            setTimeout(() => {
+              window.location.href = 'painel.html';
+            }, 1000);
+          }
+        })
+        .catch((error) => {
+          let errorMessage = '';
+          
+          switch (error.code) {
+            case 'auth/invalid-email':
+              errorMessage = 'E-mail inválido.';
+              break;
+            case 'auth/user-disabled':
+              errorMessage = 'Esta conta foi desativada.';
+              break;
+            case 'auth/user-not-found':
+              errorMessage = 'Nenhuma conta encontrada com este e-mail.';
+              break;
+            case 'auth/wrong-password':
+              errorMessage = 'Senha incorreta.';
+              break;
+            default:
+              errorMessage = 'Erro ao fazer login. Tente novamente.';
+          }
+          
+          showError(errorMessage);
+        });
+    });
+    
+    // Cadastro com e-mail e senha
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('reg-username').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+      
+      // Validar senhas
+      if (password !== confirmPassword) {
+        showError('As senhas não coincidem.');
+        return;
+      }
+      
+      if (password.length < 6) {
+        showError('A senha deve ter pelo menos 6 caracteres.');
+        return;
+      }
+      
+      auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          
+          // Enviar e-mail de verificação
+          return user.sendEmailVerification({
+            url: window.location.href,
+            handleCodeInApp: true
+          });
+        })
+        .then(() => {
+          // Salvar informações adicionais do usuário no banco de dados
+          const user = auth.currentUser;
+          
+          return database.ref('users/' + user.uid).set({
+            username: username,
+            email: email,
+            emailVerified: false,
+            createdAt: firebase.database.ServerValue.TIMESTAMP
+          });
+        })
+        .then(() => {
+          showSuccess('Conta criada com sucesso!');
+          verificationInfo.classList.remove('hidden');
+          verificationAlert.classList.remove('hidden');
+          
+          // Limpar formulário
+          registerForm.reset();
+        })
+        .catch((error) => {
+          let errorMessage = '';
+          
+          switch (error.code) {
+            case 'auth/email-already-in-use':
+              errorMessage = 'Este e-mail já está em uso.';
+              break;
+            case 'auth/invalid-email':
+              errorMessage = 'E-mail inválido.';
+              break;
+            case 'auth/operation-not-allowed':
+              errorMessage = 'Operação não permitida.';
+              break;
+            case 'auth/weak-password':
+              errorMessage = 'Senha muito fraca.';
+              break;
+            default:
+              errorMessage = 'Erro ao criar conta. Tente novamente.';
+          }
+          
+          showError(errorMessage);
+        });
+    });
+    
+    // Reenviar e-mail de verificação
+    resendVerification.addEventListener('click', () => {
+      const user = auth.currentUser;
+      
+      if (user) {
+        user.sendEmailVerification()
+          .then(() => {
+            showSuccess('E-mail de verificação reenviado com sucesso!');
+          })
+          .catch((error) => {
+            showError('Erro ao reenviar e-mail de verificação. Tente novamente.');
+          });
+      } else {
+        showError('Nenhum usuário logado. Faça login novamente.');
+      }
+    });
+    
+    // Login com Google
+    googleLoginBtn.addEventListener('click', () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      
+      auth.signInWithPopup(provider)
+        .then((result) => {
+          const user = result.user;
+          
+          // Salvar informações do usuário no banco de dados
+          return database.ref('users/' + user.uid).set({
+            username: user.displayName || user.email.split('@')[0],
+            email: user.email,
+            photoURL: user.photoURL,
+            emailVerified: true,
+            provider: 'google',
+            createdAt: firebase.database.ServerValue.TIMESTAMP
+          });
+        })
+        .then(() => {
+          showSuccess('Login com Google realizado com sucesso!');
+          
+          // Enviar e-mail de notificação
+          const user = auth.currentUser;
+          const actionCodeSettings = {
+            url: window.location.href,
+            handleCodeInApp: true
+          };
+          
+          // Enviar e-mail de notificação de login
+          return firebase.auth().sendSignInLinkToEmail(user.email, actionCodeSettings);
+        })
+        .then(() => {
+          // Redirecionar para a página principal após 1 segundo
+          setTimeout(() => {
+            window.location.href = 'painel.html';
+          }, 1000);
+        })
+        .catch((error) => {
+          let errorMessage = 'Erro ao fazer login com Google. Tente novamente.';
+          
+          if (error.code === 'auth/account-exists-with-different-credential') {
+            errorMessage = 'Este e-mail já está cadastrado com outro método de login.';
+          }
+          
+          showError(errorMessage);
+        });
+    });
+    
+    // Verificar se há um usuário logado
+    auth.onAuthStateChanged((user) => {
+      if (user && user.emailVerified && window.location.pathname.includes('login.html')) {
+        window.location.href = 'painel.html';
+      }
+    });
+  </script>
+</body>
+</html>
